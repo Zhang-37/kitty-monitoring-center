@@ -1,0 +1,14 @@
+html.mobile-route,
+body.mobile-route,
+body.mobile-route #app {
+  overflow: auto !important;
+  height: auto !important;
+  min-height: 100%;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.mobile-route .card:hover {
+  box-shadow: var(--shadow-sm);
+  transform: none;
+}

@@ -1,0 +1,2 @@
+﻿数据集,汇总行数,主机数,指标数,天数,sample_cnt均值,hour_cnt均值,来源
+daily_pref_all,3200,20,20,8,21.0,21.0,hourly_pref_all → 按天二次汇总

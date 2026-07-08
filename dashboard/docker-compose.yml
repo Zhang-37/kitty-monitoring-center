@@ -1,0 +1,27 @@
+services:
+  mysql:
+    # 使用 DaoCloud 镜像加速（避免 hub-mirror.c.163.com 已下线导致拉取失败）
+    image: docker.m.daocloud.io/library/mysql:8.0
+    container_name: kitty-mysql
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-kitty123}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-kitty_monitoring}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-kitty123}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    volumes:
+      - kitty_mysql_data:/var/lib/mysql
+
+volumes:
+  kitty_mysql_data:

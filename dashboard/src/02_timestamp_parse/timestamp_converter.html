@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>时间戳解析工具 · ts 毫秒转换</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #fff;
+      --primary: #1976d2;
+      --primary-dark: #1565c0;
+      --accent: #ff9800;
+      --text: #1a1a2e;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #2e7d32;
+      --code-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #1565c0, #1976d2 50%, #42a5f5);
+      color: #fff;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(21,101,192,.25);
+    }
+    header h1 { font-size: 1.5rem; font-weight: 600; }
+    header p { opacity: .9; margin-top: 6px; font-size: .92rem; }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      border: 1px solid var(--border);
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    .input-wrap { flex: 1; min-width: 240px; }
+    label {
+      display: block;
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      font-family: "Consolas", "Courier New", monospace;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+      font-size: .9rem;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: .95rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .2s, transform .1s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e3f2fd; color: var(--primary-dark); }
+    .btn-secondary:hover { background: #bbdefb; }
+
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      padding: 6px 12px;
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-family: Consolas, monospace;
+      cursor: pointer;
+      color: var(--ok);
+    }
+    .chip:hover { background: #c8e6c9; }
+    .chip span { color: var(--muted); font-family: "Microsoft YaHei", sans-serif; margin-left: 6px; }
+
+    .result-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .result-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+    @media (max-width: 560px) {
+      .result-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .result-label {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .result-value {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .95rem;
+      word-break: break-all;
+      color: var(--text);
+    }
+    .result-value.highlight {
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .error-box {
+      background: #ffebee;
+      border: 1px solid #ffcdd2;
+      color: #c62828;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: none;
+    }
+    .error-box.show { display: block; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f1f5f9; color: var(--muted); font-weight: 600; }
+    tr:hover td { background: #f8fafc; }
+
+    .formula {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: .85rem;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+    .formula .comment { color: #94a3b8; }
+    .formula .key { color: #7dd3fc; }
+    .formula .val { color: #86efac; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: 24px;
+    }
+    footer a { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container" style="padding-top:0;padding-bottom:0">
+    <h1>⏱ 时间戳解析工具</h1>
+    <p>输入 13 位毫秒时间戳 ts，实时查看全部转换结果（UTC / 北京时间 / 分桶 / 公式）</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>单条转换</h2>
+    <div class="input-row">
+      <div class="input-wrap">
+        <label for="tsInput">毫秒时间戳 ts（13 位整数）</label>
+        <input type="text" id="tsInput" placeholder="例如 1782835200000" autocomplete="off" spellcheck="false">
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <button class="btn btn-primary" onclick="convertSingle()">转换</button>
+        <button class="btn btn-secondary" onclick="useNow()">当前时间</button>
+      </div>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div class="error-box" id="singleError"></div>
+  </div>
+
+  <div class="card" id="singleResult" style="display:none">
+    <h2>转换结果</h2>
+    <div class="result-grid" id="resultGrid"></div>
+  </div>
+
+  <div class="card">
+    <h2>批量转换</h2>
+    <label for="batchInput">每行一个 ts，或用逗号 / 空格分隔</label>
+    <textarea id="batchInput" placeholder="1782835200000&#10;1782838800000&#10;1782842400000"></textarea>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="convertBatch()">批量转换</button>
+      <button class="btn btn-secondary" onclick="loadSampleBatch()">载入数据样例</button>
+    </div>
+    <div class="error-box" id="batchError" style="margin-top:12px"></div>
+    <div id="batchTableWrap" style="margin-top:16px;overflow-x:auto"></div>
+  </div>
+
+  <div class="card">
+    <h2>转换公式</h2>
+    <div class="formula">
+<span class="comment">// 核心：ts 为 Unix 纪元毫秒</span>
+<span class="key">秒</span>       = ts / <span class="val">1000</span>
+<span class="key">UTC</span>      = new Date(ts).toISOString()
+<span class="key">北京时间</span>  = toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
+
+<span class="comment">// 时间分桶（用于汇总）</span>
+<span class="key">hour_ts</span>  = Math.floor(ts / <span class="val">3600000</span>) * <span class="val">3600000</span>   <span class="comment">// 截断到整点小时</span>
+<span class="key">day_ts</span>   = Math.floor(ts / <span class="val">86400000</span>) * <span class="val">86400000</span> <span class="comment">// 截断到自然日(UTC)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>本项目数据采样间隔</h2>
+    <table>
+      <thead>
+        <tr><th>表</th><th>最小粒度</th><th>间隔 (ms)</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>pref_tsar</td><td>小时</td><td>3,600,000</td><td>每小时采集，可再汇总为天</td></tr>
+        <tr><td>disk_tsar</td><td>分钟</td><td>300,000</td><td>5 分钟间隔，稀疏单点</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <a href="report.html">返回报告</a> ·
+    <a href="README.md">README</a> ·
+    监控数据分析 · 02_timestamp_parse
+  </footer>
+</div>
+
+<script>
+const HOUR_MS = 3_600_000;
+const DAY_MS  = 86_400_000;
+const TZ      = 'Asia/Shanghai';
+
+const SAMPLE_TS = [
+  { ts: 1782835200000, label: 'pref 首条' },
+  { ts: 1782838800000, label: '+1小时' },
+  { ts: 1782835500000, label: 'disk 样例' },
+  { ts: 1782835200000, label: '2026-07-01 00:00 北京' },
+];
+
+function parseTs(raw) {
+  const s = String(raw).trim().replace(/[,_\s]/g, '');
+  if (!s) return null;
+  if (!/^-?\d+$/.test(s)) throw new Error('请输入纯数字（毫秒时间戳）');
+  const n = Number(s);
+  if (!Number.isFinite(n)) throw new Error('数值无效');
+  if (s.length < 10 || s.length > 16) throw new Error('长度异常：通常为 13 位毫秒');
+  return n;
+}
+
+function bucket(ms, size) {
+  return Math.floor(ms / size) * size;
+}
+
+function fmtAll(ts) {
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) throw new Error('无法解析为有效日期');
+
+  const sec = ts / 1000;
+  const utc = d.toISOString();
+  const local = d.toLocaleString('zh-CN', {
+    timeZone: TZ,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: false,
+  });
+  const localDate = d.toLocaleDateString('zh-CN', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const localTime = d.toLocaleTimeString('zh-CN', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const weekday = d.toLocaleDateString('zh-CN', { timeZone: TZ, weekday: 'long' });
+
+  const hourTs = bucket(ts, HOUR_MS);
+  const dayTs  = bucket(ts, DAY_MS);
+  const hourLabel = new Date(hourTs).toLocaleString('zh-CN', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
+  const dayLabel  = new Date(dayTs).toLocaleDateString('zh-CN', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit' });
+
+  const diffHour = (ts - hourTs) / HOUR_MS;
+  const diffMin  = (ts - hourTs) / 60_000;
+
+  return [
+    { label: '原始 ts（毫秒）',       value: String(ts), highlight: true },
+    { label: '秒（ts / 1000）',       value: sec.toFixed(3) },
+    { label: 'UTC 时间',              value: utc },
+    { label: '北京时间（local）',      value: local, highlight: true },
+    { label: '日期',                  value: localDate },
+    { label: '时分秒',                value: localTime },
+    { label: '星期',                  value: weekday },
+    { label: 'ISO 8601',              value: d.toISOString() },
+    { label: '— 分桶 —',              value: '用于按小时/按天汇总' },
+    { label: 'hour_ts（小时桶）',     value: String(hourTs) },
+    { label: 'hour_label',            value: hourLabel },
+    { label: '距整点偏移（小时）',     value: diffHour.toFixed(4) },
+    { label: '距整点偏移（分钟）',     value: diffMin.toFixed(1) },
+    { label: 'day_ts（天桶）',        value: String(dayTs) },
+    { label: 'day_label',             value: dayLabel },
+    { label: 'getTime() 验算',        value: String(d.getTime()) + (d.getTime() === ts ? ' ✓' : ' ≠输入') },
+  ];
+}
+
+function showError(el, msg) {
+  el.textContent = msg;
+  el.classList.add('show');
+}
+function hideError(el) {
+  el.classList.remove('show');
+}
+
+function renderResults(items) {
+  const grid = document.getElementById('resultGrid');
+  grid.innerHTML = items.map(it => `
+    <div class="result-item">
+      <div class="result-label">${it.label}</div>
+      <div class="result-value${it.highlight ? ' highlight' : ''}">${it.value}</div>
+    </div>
+  `).join('');
+  document.getElementById('singleResult').style.display = 'block';
+}
+
+function convertSingle() {
+  const errEl = document.getElementById('singleError');
+  hideError(errEl);
+  try {
+    const ts = parseTs(document.getElementById('tsInput').value);
+    if (ts === null) { showError(errEl, '请输入时间戳'); return; }
+    renderResults(fmtAll(ts));
+  } catch (e) {
+    showError(errEl, e.message);
+    document.getElementById('singleResult').style.display = 'none';
+  }
+}
+
+function useNow() {
+  document.getElementById('tsInput').value = String(Date.now());
+  convertSingle();
+}
+
+function convertBatch() {
+  const errEl = document.getElementById('batchError');
+  const wrap  = document.getElementById('batchTableWrap');
+  hideError(errEl);
+  wrap.innerHTML = '';
+
+  const raw = document.getElementById('batchInput').value;
+  const parts = raw.split(/[\n,\s;]+/).map(s => s.trim()).filter(Boolean);
+  if (!parts.length) { showError(errEl, '请输入至少一个 ts'); return; }
+
+  const rows = [];
+  const errors = [];
+  parts.forEach((p, i) => {
+    try {
+      const ts = parseTs(p);
+      const f = fmtAll(ts);
+      rows.push({
+        ts,
+        local: f.find(x => x.label === '北京时间（local）').value,
+        utc: f.find(x => x.label === 'UTC 时间').value,
+        hour: f.find(x => x.label === 'hour_label').value,
+        day: f.find(x => x.label === 'day_label').value,
+        sec: f.find(x => x.label === '秒（ts / 1000）').value,
+      });
+    } catch (e) {
+      errors.push(`第 ${i + 1} 项 "${p}": ${e.message}`);
+    }
+  });
+
+  if (errors.length) showError(errEl, errors.join('\n'));
+  if (!rows.length) return;
+
+  wrap.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>ts（毫秒）</th><th>秒</th>
+          <th>北京时间</th><th>UTC</th>
+          <th>hour_label</th><th>day_label</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map((r, i) => `
+          <tr style="cursor:pointer" title="点击填入单条转换" onclick="fillSingle(${r.ts})">
+            <td>${i + 1}</td>
+            <td>${r.ts}</td>
+            <td>${r.sec}</td>
+            <td><strong>${r.local}</strong></td>
+            <td>${r.utc}</td>
+            <td>${r.hour}</td>
+            <td>${r.day}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+    <p style="margin-top:8px;color:#64748b;font-size:.82rem">共 ${rows.length} 条 · 点击行可填入上方单条转换</p>
+  `;
+}
+
+function fillSingle(ts) {
+  document.getElementById('tsInput').value = String(ts);
+  convertSingle();
+  document.getElementById('tsInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function loadSampleBatch() {
+  document.getElementById('batchInput').value = [
+    '1782835200000', '1782838800000', '1782842400000',
+    '1782846000000', '1782849600000', '1782835500000',
+    '1782835800000', '1782836100000',
+  ].join('\n');
+  convertBatch();
+}
+
+// 示例芯片
+const exDiv = document.getElementById('examples');
+SAMPLE_TS.forEach((s, i) => {
+  if (i > 0 && s.ts === SAMPLE_TS[i-1]?.ts && s.label !== SAMPLE_TS[i-1]?.label) return;
+  const el = document.createElement('span');
+  el.className = 'chip';
+  el.innerHTML = `${s.ts}<span>${s.label}</span>`;
+  el.onclick = () => { document.getElementById('tsInput').value = s.ts; convertSingle(); };
+  exDiv.appendChild(el);
+});
+
+// 回车转换 + 实时预览（防抖）
+let debounce;
+document.getElementById('tsInput').addEventListener('input', () => {
+  clearTimeout(debounce);
+  debounce = setTimeout(convertSingle, 280);
+});
+document.getElementById('tsInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') convertSingle();
+});
+
+// 默认展示项目首条
+document.getElementById('tsInput').value = '1782835200000';
+convertSingle();
+</script>
+</body>
+</html>

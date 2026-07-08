@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><title>时间戳解析 · 全量报告</title>
+<style>
+body { font-family: "Microsoft YaHei", sans-serif; margin: 24px; color: #222; }
+h1 { border-bottom: 2px solid #2196F3; padding-bottom: 8px; }
+section { margin: 24px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+th { background: #f5f5f5; }
+img { max-width: 100%; margin: 12px 0; border: 1px solid #eee; }
+a { color: #1976D2; }
+.note { background: #fff8e1; padding: 12px; border-left: 4px solid #ffc107; }
+</style></head><body>
+<h1>时间戳解析 · 全量报告</h1>
+<section><h2>交互工具</h2>
+<p style="font-size:16px;padding:14px 18px;background:#e3f2fd;border-radius:8px;border-left:4px solid #1976D2">
+  <strong><a href="timestamp_converter.html">⏱ 打开时间戳解析工具</a></strong> — 输入任意 ts 毫秒数，实时查看 UTC、北京时间、hour/day 分桶等全部转换字段；支持批量转换。
+</p></section>
+<section><h2>数据概览</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>表</th>
+      <th>唯一时间戳数</th>
+      <th>总行数</th>
+      <th>起始时间</th>
+      <th>结束时间</th>
+      <th>最常见间隔(ms)</th>
+      <th>最小间隔(ms)</th>
+      <th>最大间隔(ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pref_tsar</td>
+      <td>168</td>
+      <td>67200</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>2026-07-07 23:00:00</td>
+      <td>3600000</td>
+      <td>3600000</td>
+      <td>3600000</td>
+    </tr>
+    <tr>
+      <td>disk_tsar</td>
+      <td>12000</td>
+      <td>12000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>2026-08-11 15:55:00</td>
+      <td>300000</td>
+      <td>300000</td>
+      <td>300000</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>转换示例（pref 前10行）</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ts</th>
+      <th>local_datetime</th>
+      <th>hostid</th>
+      <th>mod</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>cpu_user</td>
+      <td>21.70</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>cpu_sys</td>
+      <td>11.98</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>cpu_wait</td>
+      <td>29.69</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>cpu_idle</td>
+      <td>68.84</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>cpu_usage</td>
+      <td>43.87</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>mem_used</td>
+      <td>90559.00</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>mem_free</td>
+      <td>91864.00</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>mem_buff</td>
+      <td>73069.00</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>mem_cache</td>
+      <td>63200.00</td>
+    </tr>
+    <tr>
+      <td>1782835200000</td>
+      <td>2026-07-01 00:00:00</td>
+      <td>host001</td>
+      <td>mem_swap</td>
+      <td>59171.00</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>全量文件下载</h2><ul>
+<li><a href="pref_full_parsed.csv">pref_full_parsed.csv</a> — 全部 pref 记录</li>
+<li><a href="disk_full_parsed.csv">disk_full_parsed.csv</a> — 全部 disk 记录</li>
+<li><a href="timestamp_unique_pref.csv">timestamp_unique_pref.csv</a> — pref 唯一时间戳</li>
+<li><a href="timestamp_unique_disk.csv">timestamp_unique_disk.csv</a> — disk 唯一时间戳</li>
+</ul></section>
+<section><h2>每日数据量</h2><img src="chart_daily_volume.png" alt="每日数据量"/></section>
+<section><h2>disk 时间间隔分布</h2><img src="chart_interval_dist.png" alt="间隔分布"/></section>
+<section><h2>说明</h2><div class="note">disk 表相邻时间戳间隔多为 5 分钟，但每条记录只含 1 个主机+1 个指标，属于稀疏采样而非整批采集。</div></section>
+<p style="color:#888;font-size:12px;">生成时间: 2026-07-08 14:12:16</p>
+</body></html>

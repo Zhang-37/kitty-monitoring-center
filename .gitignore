@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# 环境变量（含数据库密码）
+dashboard/backend/.env
+
+# 隧道运行时文件
+dashboard/tunnel.log
+dashboard/tunnel.log.err
+dashboard/.tunnel-url
+dashboard/frontend/public/tunnel-url.txt
+dashboard/tools/
+
+# SQLite 本地库
+dashboard/src/scripts/monitoring.db
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Cursor
+.cursor/

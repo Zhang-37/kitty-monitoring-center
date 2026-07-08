@@ -1,0 +1,43 @@
+# ER 关系说明
+
+## 四表定位
+
+| 表 | 角色 | 行数 | 主键 | 采集频率 |
+|----|------|------|------|----------|
+| host_detail | 维度表-主机 | 20 | hostid | — |
+| mod_detail | 维度表-指标 | 55 | mod | — |
+| pref_tsar | 事实表-系统性能 | 67,200 | ts+hostid+mod | 1 小时/次 |
+| disk_tsar | 事实表-磁盘IO | 12,000 | ts+hostid+mod | 5 分钟/次 |
+
+## 关联规则
+
+1. **HOST_DETAIL → PREF_TSAR / DISK_TSAR**（1:N）
+   - 关联键：`hostid`
+   - 一台主机对应多条时序记录
+
+2. **MOD_DETAIL → PREF_TSAR / DISK_TSAR**（1:N）
+   - 关联键：`mod` + `type`（pref 或 disk 必须一致）
+   - 一个指标定义对应多条采样值
+
+3. **PREF_TSAR ↔ DISK_TSAR**
+   - 结构相同，按 `type` 分表存储
+   - 彼此无直接外键，通过 host_detail / mod_detail 间接关联
+
+4. **冗余字段 `tag`**
+   - 时序表与 mod_detail 均有 tag
+   - 反规范化设计，查询时可减少 JOIN
+
+## 采样特征
+
+- **pref_tsar**：每个整点采集 20 主机 × 20 指标 = 400 条，共 168 个时间点
+- **disk_tsar**：时间间隔 5 分钟，但每条记录仅含 1 主机 + 1 指标（稀疏单点）
+
+## 图表文件
+
+- 完整 ER 图（含字段类型、采样频率）：`er_diagram.png`
+- 可编辑 Mermaid + 字段字典 + 数据流向：`er_diagram.md`
+
+## 全量联查数据
+
+- pref 主机×指标：400 组 → `join_pref_full.csv`
+- disk 主机×指标：700 组 → `join_disk_full.csv`

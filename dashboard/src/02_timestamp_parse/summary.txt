@@ -1,0 +1,16 @@
+# 时间戳解析说明（全量）
+
+## 输出规模
+- pref_full_parsed.csv: 67200 行（全部 pref 记录 + 解析时间）
+- disk_full_parsed.csv: 12000 行（全部 disk 记录 + 解析时间）
+- timestamp_unique_pref.csv: 168 个唯一时间戳
+- timestamp_unique_disk.csv: 12000 个唯一时间戳
+
+## 转换规则
+- ts 为 Unix 纪元毫秒 → `pd.to_datetime(ts, unit='ms')`
+- 新增字段: utc_time, local_time, local_date, local_hour, local_datetime
+
+## 数据概览
+        表  唯一时间戳数   总行数                起始时间                结束时间  最常见间隔(ms)  最小间隔(ms)  最大间隔(ms)
+pref_tsar     168 67200 2026-07-01 00:00:00 2026-07-07 23:00:00    3600000   3600000   3600000
+disk_tsar   12000 12000 2026-07-01 00:00:00 2026-08-11 15:55:00     300000    300000    300000

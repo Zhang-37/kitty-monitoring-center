@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><title>按小时 / 按天 汇总 · 全量报告</title>
+<style>
+body { font-family: "Microsoft YaHei", sans-serif; margin: 24px; color: #222; }
+h1 { border-bottom: 2px solid #2196F3; padding-bottom: 8px; }
+section { margin: 24px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+th { background: #f5f5f5; }
+img { max-width: 100%; margin: 12px 0; border: 1px solid #eee; }
+a { color: #1976D2; }
+.note { background: #fff8e1; padding: 12px; border-left: 4px solid #ffc107; }
+</style></head><body>
+<h1>按小时 / 按天 汇总 · 全量报告</h1>
+<section><h2>汇总概览</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>数据集</th>
+      <th>汇总行数</th>
+      <th>主机数</th>
+      <th>指标数</th>
+      <th>小时数</th>
+      <th>sample_cnt均值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>hourly_pref_all</td>
+      <td>67200</td>
+      <td>20</td>
+      <td>20</td>
+      <td>168</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <td>hourly_disk_all</td>
+      <td>11896</td>
+      <td>20</td>
+      <td>35</td>
+      <td>1000</td>
+      <td>1.01</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>时间粒度检测</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>表</th>
+      <th>最小粒度(ms)</th>
+      <th>最小粒度</th>
+      <th>是否小时粒度</th>
+      <th>可汇总为天</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pref_tsar</td>
+      <td>3600000</td>
+      <td>小时</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>disk_tsar</td>
+      <td>300000</td>
+      <td>分钟</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>按天汇总概览（pref）</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>数据集</th>
+      <th>汇总行数</th>
+      <th>主机数</th>
+      <th>指标数</th>
+      <th>天数</th>
+      <th>sample_cnt均值</th>
+      <th>hour_cnt均值</th>
+      <th>来源</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>daily_pref_all</td>
+      <td>3200</td>
+      <td>20</td>
+      <td>20</td>
+      <td>8</td>
+      <td>21.0</td>
+      <td>21.0</td>
+      <td>hourly_pref_all → 按天二次汇总</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>按天全量文件</h2><ul>
+<li><a href="daily_pref_all.csv">daily_pref_all.csv</a> — pref 小时→天 全量汇总</li>
+<li><a href="granularity_detect.csv">granularity_detect.csv</a> — 粒度检测</li>
+<li><a href="sql_daily_pref_all.csv">sql_daily_pref_all.csv</a> — SQL 版</li>
+</ul>
+<div class="note">仅最小粒度为<strong>小时</strong>的 pref_tsar 执行「小时→天」汇总。
+日均值=当天各小时均值再平均；日峰值=当天各小时峰值的最大值；sample_cnt=当天小时采样数之和。</div></section>
+<section><h2>20台主机 CPU 日均趋势</h2><img src="chart_cpu_daily.png"/></section>
+<section><h2>host001 CPU 按天</h2><img src="chart_host001_cpu_daily.png"/></section>
+<section><h2>disk sample_cnt 分布</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sample_cnt</th>
+      <th>组合数</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>11792</td>
+      <td>稀疏：该小时仅1个采样点</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>104</td>
+      <td>该小时有2个采样点</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>全量文件</h2><ul>
+<li><a href="hourly_pref_all.csv">hourly_pref_all.csv</a> — pref 全量小时汇总</li>
+<li><a href="hourly_disk_all.csv">hourly_disk_all.csv</a> — disk 全量小时汇总</li>
+<li><a href="disk_top10_combos.csv">disk_top10_combos.csv</a> — 采样最多的组合</li>
+</ul></section>
+<section><h2>CPU 热力图（20主机×全时段）</h2><img src="chart_cpu_heatmap.png"/></section>
+<section><h2>20台主机 CPU 小时趋势</h2><img src="chart_all_hosts_cpu.png"/></section>
+<section><h2>disk 采样点分布</h2><img src="chart_disk_sample_cnt.png"/></section>
+<section><h2>disk TOP10 组合</h2><img src="chart_disk_top10.png"/></section>
+<section><h2>host001 核心指标（小时）</h2><img src="chart_host001_metrics.png"/></section>
+<section><h2>说明</h2><div class="note">pref 为小时粒度：先按小时汇总，再按天汇总。disk 为分钟级稀疏采样：仅做小时汇总，不执行小时→天。</div></section>
+<p style="color:#888;font-size:12px;">生成时间: 2026-07-08 14:29:21</p>
+</body></html>

@@ -1,0 +1,6 @@
+# Cloudflare 隧道日志（自动生成）
+tunnel.log
+tunnel.log.err
+tools/cloudflared.exe
+.tunnel-url
+frontend/public/tunnel-url.txt

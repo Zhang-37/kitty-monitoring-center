@@ -1,0 +1,5 @@
+﻿表名,行数,主键,角色,采集频率
+host_detail,20,hostid,维度表-主机,—
+mod_detail,55,mod,维度表-指标,—
+pref_tsar,67200,ts+hostid+mod,事实表-系统性能,1小时/次
+disk_tsar,12000,ts+hostid+mod,事实表-磁盘IO,5分钟/次

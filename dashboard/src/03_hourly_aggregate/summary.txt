@@ -1,0 +1,38 @@
+# 按小时 / 按天 汇总说明（全量）
+
+## 输出规模
+- hourly_pref_all.csv: 67200 行
+- hourly_disk_all.csv: 11896 行
+
+## 时间粒度检测
+        表  最小粒度(ms) 最小粒度  是否小时粒度  可汇总为天
+pref_tsar   3600000   小时    True   True
+disk_tsar    300000   分钟   False  False
+
+> 仅**最小粒度为小时**的表（pref_tsar）会基于小时结果进一步汇总为天。
+> disk_tsar 最小粒度为 5 分钟，不做「小时→天」二次汇总。
+
+## 小时分桶公式
+hour_ts = (ts // 3600000) * 3600000
+
+## 汇总字段（小时）
+avg_value / max_value / min_value / sample_cnt
+
+## 概览
+            数据集  汇总行数  主机数  指标数  小时数  sample_cnt均值
+hourly_pref_all 67200   20   20  168          1.00
+hourly_disk_all 11896   20   35 1000          1.01
+
+## disk sample_cnt 分布
+ sample_cnt   组合数           说明
+          1 11792 稀疏：该小时仅1个采样点
+          2   104    该小时有2个采样点
+
+## 按天汇总（pref，基于小时）
+- daily_pref_all.csv: 3200 行
+- 分桶公式: day_ts = (hour_ts // 86400000) * 86400000
+- sample_cnt: 当天小时采样数之和；hour_cnt: 当天有数据的小时数
+
+           数据集  汇总行数  主机数  指标数  天数  sample_cnt均值  hour_cnt均值                       来源
+daily_pref_all  3200   20   20   8          21.0        21.0 hourly_pref_all → 按天二次汇总
+

@@ -1,0 +1,34 @@
+# 全主机CPU小时汇总预览
+# 全量共 3360 行，以下为前 30 行
+
+hour_label	hostname	owner	avg_cpu	max_cpu	sample_cnt
+2026-07-01 00:00:00	server-001.hismartlab.cn	陈三	43.87	43.87	1
+2026-07-01 00:00:00	server-002.hismartlab.cn	钱七	50.19	50.19	1
+2026-07-01 00:00:00	server-003.hismartlab.cn	林四	53.19	53.19	1
+2026-07-01 00:00:00	server-004.hismartlab.cn	王二	41.14	41.14	1
+2026-07-01 00:00:00	server-005.hismartlab.cn	李四	46.7	46.7	1
+2026-07-01 00:00:00	server-006.hismartlab.cn	王二	48.38	48.38	1
+2026-07-01 00:00:00	server-007.hismartlab.cn	林四	69.93	69.93	1
+2026-07-01 00:00:00	server-008.hismartlab.cn	王二	5.55	5.55	1
+2026-07-01 00:00:00	server-009.hismartlab.cn	林四	60.12	60.12	1
+2026-07-01 00:00:00	server-010.hismartlab.cn	王五	12.26	12.26	1
+2026-07-01 00:00:00	server-011.hismartlab.cn	李四	5.52	5.52	1
+2026-07-01 00:00:00	server-012.hismartlab.cn	刘六	45.0	45.0	1
+2026-07-01 00:00:00	server-013.hismartlab.cn	黄五	52.31	52.31	1
+2026-07-01 00:00:00	server-014.hismartlab.cn	李四	56.12	56.12	1
+2026-07-01 00:00:00	server-015.hismartlab.cn	钱七	5.52	5.52	1
+2026-07-01 00:00:00	server-016.hismartlab.cn	林四	68.56	68.56	1
+2026-07-01 00:00:00	server-017.hismartlab.cn	赵六	21.34	21.34	1
+2026-07-01 00:00:00	server-018.hismartlab.cn	刘六	20.66	20.66	1
+2026-07-01 00:00:00	server-019.hismartlab.cn	吴十	37.22	37.22	1
+2026-07-01 00:00:00	server-020.hismartlab.cn	孙八	32.08	32.08	1
+2026-07-01 01:00:00	server-001.hismartlab.cn	陈三	47.68	47.68	1
+2026-07-01 01:00:00	server-002.hismartlab.cn	钱七	48.5	48.5	1
+2026-07-01 01:00:00	server-003.hismartlab.cn	林四	36.65	36.65	1
+2026-07-01 01:00:00	server-004.hismartlab.cn	王二	40.41	40.41	1
+2026-07-01 01:00:00	server-005.hismartlab.cn	李四	69.95	69.95	1
+2026-07-01 01:00:00	server-006.hismartlab.cn	王二	40.14	40.14	1
+2026-07-01 01:00:00	server-007.hismartlab.cn	林四	75.07	75.07	1
+2026-07-01 01:00:00	server-008.hismartlab.cn	王二	42.74	42.74	1
+2026-07-01 01:00:00	server-009.hismartlab.cn	林四	38.56	38.56	1
+2026-07-01 01:00:00	server-010.hismartlab.cn	王五	20.07	20.07	1

@@ -1,0 +1,11 @@
+﻿hostname,mod,hours,total_samples,avg_util
+server-001.hismartlab.cn,sde_avgrq,29,29,484.428275862069
+server-004.hismartlab.cn,sda_read,27,29,247213.74074074073
+server-005.hismartlab.cn,sdb_rqm,29,29,270.44172413793103
+server-008.hismartlab.cn,sdc_avgrq,29,29,521.0586206896552
+server-014.hismartlab.cn,sdc_avgrq,29,29,445.598275862069
+server-003.hismartlab.cn,sdb_read,27,28,246808.25925925927
+server-013.hismartlab.cn,sde_await,28,28,25.842142857142857
+server-015.hismartlab.cn,sdd_write,27,28,235305.8148148148
+server-019.hismartlab.cn,sdc_rqm,28,28,236.09785714285712
+server-003.hismartlab.cn,sde_svctm,27,27,27.192962962962966
